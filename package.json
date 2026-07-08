@@ -1,0 +1,8 @@
+{
+  "name": "functional-health",
+  "version": "1.0.0",
+  "description": "AI Accessibility Hub",
+  "scripts": {
+    "build": "node build.js"
+  }
+}

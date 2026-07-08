@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sign In — AI Accessibility Hub</title>
+  <title>Sign In — FunctionalCare</title>
   <meta name="description"
     content="Sign in to AI Accessibility Hub — Theme 5: AI for Accessibility, Healthcare & Well-Being" />
   <link rel="stylesheet" href="styles.css" />
@@ -12,12 +12,7 @@
 
 <body class="login-page">
 
-  <!-- Background layers -->
-  <div class="bg-mesh"></div>
-  <div class="bg-grid"></div>
 
-  <!-- Floating particles -->
-  <div id="particles"></div>
 
   <!-- Login Container -->
   <div class="login-container">
@@ -33,15 +28,15 @@
           <path d="M12 11v4" />
         </svg>
       </div>
-      <div class="brand-name">AI Accessibility Hub</div>
-      <div class="brand-tagline">Theme 5 · AI for Accessibility, Healthcare &amp; Well-Being</div>
+      <div class="brand-name">FunctionalCare</div>
+      <div class="brand-tagline">AI for Accessibility, Healthcare &amp; Well-Being</div>
     </div>
 
     <!-- Login Card -->
     <div class="login-card">
 
       <!-- Badges -->
-      <div class="badge-row">
+      <!-- <div class="badge-row">
         <span class="badge badge-theme">
           <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor">
             <circle cx="12" cy="12" r="10" />
@@ -56,7 +51,7 @@
           </svg>
           AI Powered
         </span>
-      </div>
+      </div> -->
 
       <h2>Welcome back</h2>
       <p class="subtitle">Sign in to access your AI-powered accessibility services and continue building the future of
@@ -90,7 +85,7 @@
 
     <!-- Footer -->
     <div class="login-footer">
-      By signing in, you agree to participate in this <strong>Hackathon project</strong>.<br />
+      By signing in, you agree to participate in the <strong>FunctionalCare Hackathon</strong>.<br />
       Secure authentication powered by <a href="#">Google Firebase</a>.
     </div>
 
@@ -194,32 +189,12 @@
         msg.textContent = errMsg;
         msg.className   = "auth-message error";
         console.error("Sign-in error:", err.code, err.message);
-      }
-    };
-  </script>
-
-  <!-- Particle animation (separate non-module script to avoid scope conflicts) -->
-  <script>
-    (function () {
-      const container = document.getElementById("particles");
-      const COLORS = ["rgba(0,212,255,0.5)", "rgba(0,120,255,0.45)", "rgba(124,58,237,0.4)", "rgba(0,180,166,0.4)"];
-      for (let i = 0; i < 18; i++) {
-        const p    = document.createElement("div");
-        const size = Math.random() * 4 + 2;
-        p.className = "particle";
-        p.style.cssText = [
-          `width:${size}px`,
-          `height:${size}px`,
-          `left:${Math.random() * 100}%`,
-          `background:${COLORS[Math.floor(Math.random() * COLORS.length)]}`,
-          `animation-duration:${Math.random() * 14 + 10}s`,
-          `animation-delay:${Math.random() * 8}s`,
-        ].join(";");
-        container.appendChild(p);
-      }
-    })();
-  </script>
-
-</body>
-
-</html>
+      }                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      
+    };                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      
+  </script>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      
+</body>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      
+</html>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      

@@ -1,17 +1,15 @@
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Dashboard — AI Accessibility Hub</title>
+  <title>Dashboard — FunctionalCare</title>
   <meta name="description" content="Select an AI-powered accessibility service to get started."/>
   <link rel="stylesheet" href="styles.css"/>
 </head>
 <body class="dashboard-page">
-
-  <!-- Background layers -->
-  <div class="bg-mesh"></div>
-  <div class="bg-grid"></div>
 
   <!-- Top Navigation -->
   <nav class="topnav">
@@ -24,7 +22,7 @@
           <path d="M12 11v4"/>
         </svg>
       </div>
-      <span class="nav-brand-name">AI Accessibility Hub</span>
+      <span class="nav-brand-name">FunctionalCare</span>
     </div>
 
     <div class="nav-right">
@@ -49,7 +47,7 @@
     <header class="dashboard-header">
       <div class="dashboard-eyebrow">
         <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/></svg>
-        Theme 5 · Hackathon 2026
+        Your Dashboard
       </div>
       <h1 class="dashboard-title">
         AI for <span class="highlight">Accessibility</span>,<br/>
@@ -109,7 +107,7 @@
           </svg>
         </div>
         <div class="card-service-tag">Service 02</div>
-        <h2 class="card-title">Aurora</h2>
+        <h2 class="card-title">FunctionalTherapy</h2>
         <p class="card-description">
           AI chatbot &amp; voice analysis tool for early stress and mental health risk
           detection, paired with personalized coping resources and support pathways.
@@ -135,13 +133,13 @@
           </svg>
         </div>
         <div class="card-service-tag">Service 03</div>
-        <h2 class="card-title">Coming Soon</h2>
+        <h2 class="card-title">FunctionalDetect</h2>
         <p class="card-description">
           Image-based early detection system for common conditions — such as diabetic retinopathy
           or skin issues — directly from phone photos using on-device AI.
         </p>
         <div class="card-footer">
-          <span class="card-status status-soon"><span class="status-dot"></span>In Development</span>
+          <span class="card-status status-soon"><span class="status-dot"></span>Active</span>
           <div class="card-arrow">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
@@ -155,7 +153,7 @@
     <!-- Stats strip -->
     <div class="stats-strip">
       <div class="stat-item"><div class="stat-value">3</div><div class="stat-label">AI Services</div></div>
-      <div class="stat-item"><div class="stat-value">Theme 5</div><div class="stat-label">Hackathon Track</div></div>
+      <div class="stat-item"><div class="stat-value">Theme 4</div><div class="stat-label">Hackathon Track</div></div>
       <div class="stat-item"><div class="stat-value">Real-Time</div><div class="stat-label">AI Processing</div></div>
       <div class="stat-item"><div class="stat-value">2026</div><div class="stat-label">Edition</div></div>
     </div>
@@ -264,10 +262,12 @@
 
   <!-- Card click handlers — redirect to local dev servers -->
   <script>
+    const isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+
     const SERVICE_URLS = {
-      FunctionalAccess: "http://localhost:5173",
-      Aurora:           "http://localhost:5174",
-      Service3:         "http://localhost:5175",
+      FunctionalAccess: isLocal ? "http://localhost:5173" : "/functionalAccess/",
+      Aurora:           isLocal ? "http://localhost:5174" : "/aurora/",
+      Service3:         isLocal ? "http://localhost:5175" : "/functionalDetect/",
     };
 
     window.handleServiceClick = function (e, serviceName) {

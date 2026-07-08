@@ -1,22 +1,30 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+/* ============================================================
+   FunctionalAccess — Global Styles
+   Unified design system matching FunctionalDetect & Dashboard
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
 :root {
-  --bg-color: #0d1117;
-  --bg-glass: rgba(22, 27, 34, 0.65);
-  --border-glass: rgba(255, 255, 255, 0.1);
-  --text-primary: #f0f6fc;
-  --text-secondary: #8b949e;
-  --accent: #58a6ff;
-  --accent-hover: #1f6feb;
-  --danger: #f85149;
-  --danger-hover: #da3633;
-  --success: #238636;
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 20px;
-  --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.2);
-  --shadow-inner: inset 0 2px 4px rgba(0,0,0,0.4);
-  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.4);
+  --bg-color:       #050b14;
+  --panel-bg:       rgba(13, 22, 35, 0.75);
+  --panel-border:   rgba(255, 255, 255, 0.07);
+  --text-primary:   #ffffff;
+  --text-secondary: #8b9bb4;
+  --text-muted:     #4a5e75;
+  --accent:         #0ea5e9;
+  --accent-hover:   #0284c7;
+  --danger:         #ef4444;
+  --danger-hover:   #dc2626;
+  --success:        #10b981;
+  --success-hover:  #059669;
+  --border-glass:   rgba(255, 255, 255, 0.07);
+  --radius-sm:      8px;
+  --radius-md:      12px;
+  --radius-lg:      16px;
+  --shadow-sm:      0 4px 16px rgba(0, 0, 0, 0.3);
+  --shadow-inner:   inset 0 2px 4px rgba(0, 0, 0, 0.4);
+  --shadow-lg:      0 8px 32px rgba(0, 0, 0, 0.4);
 }
 
 * {
@@ -26,14 +34,17 @@
 }
 
 body {
-  font-family: 'Inter', sans-serif;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   background-color: var(--bg-color);
   color: var(--text-primary);
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   min-height: 100vh;
-  background-image: radial-gradient(circle at 15% 50%, rgba(88, 166, 255, 0.05), transparent 25%),
-                    radial-gradient(circle at 85% 30%, rgba(35, 134, 54, 0.05), transparent 25%);
+  /* Subtle grid pattern */
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 50px 50px;
   overflow-x: hidden;
 }
 
@@ -43,26 +54,37 @@ body {
   flex-direction: column;
 }
 
-/* Glassmorphism Utilities */
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---- Glassmorphism Utilities ---- */
 .glass-panel {
-  background: var(--bg-glass);
+  background: var(--panel-bg);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid var(--border-glass);
-  border-radius: var(--radius-md);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sm);
 }
 
 .glass-panel-lg {
-  border-radius: var(--radius-lg);
+  border-radius: 20px;
   box-shadow: var(--shadow-lg);
 }
 
-/* Typography */
-h1, h2, h3 { font-weight: 600; letter-spacing: -0.02em; }
+/* ---- Typography ---- */
+h1, h2, h3 {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
 p { color: var(--text-secondary); }
 
-/* Buttons */
+/* ---- Buttons ---- */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -72,9 +94,10 @@ p { color: var(--text-secondary); }
   border-radius: var(--radius-sm);
   border: none;
   font-size: 0.95rem;
-  font-weight: 500;
+  font-weight: 600;
   cursor: pointer;
   transition: all 0.2s ease;
+  font-family: 'Plus Jakarta Sans', sans-serif;
 }
 
 .btn:active {
@@ -84,12 +107,13 @@ p { color: var(--text-secondary); }
 .btn-primary {
   background-color: var(--accent);
   color: #fff;
-  box-shadow: 0 0 15px rgba(88, 166, 255, 0.3);
+  box-shadow: 0 0 16px rgba(14, 165, 233, 0.25);
 }
 
 .btn-primary:hover {
   background-color: var(--accent-hover);
   transform: translateY(-1px);
+  box-shadow: 0 0 24px rgba(14, 165, 233, 0.35);
 }
 
 .btn-danger {
@@ -103,23 +127,23 @@ p { color: var(--text-secondary); }
 }
 
 .btn-success {
-    background-color: var(--success);
-    color: white;
+  background-color: var(--success);
+  color: white;
 }
 
 .btn-success:hover {
-    background-color: #2ea043;
-    transform: translateY(-1px);
+  background-color: var(--success-hover);
+  transform: translateY(-1px);
 }
 
 .btn-glass {
   background: rgba(255,255,255,0.05);
-  border: 1px solid var(--border-glass);
+  border: 1px solid var(--panel-border);
   color: var(--text-primary);
 }
 
 .btn-glass:hover {
-  background: rgba(255,255,255,0.1);
+  background: rgba(255,255,255,0.09);
   transform: translateY(-1px);
 }
 
@@ -131,49 +155,46 @@ p { color: var(--text-secondary); }
 }
 
 .btn-icon.active {
-    background: rgba(255, 255, 255, 0.15);
-    border-color: rgba(255,255,255,0.3);
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255,255,255,0.3);
 }
 
-/* Forms */
-input {
+/* ---- Forms ---- */
+input, select, textarea {
   width: 100%;
   padding: 12px 16px;
-  background: rgba(0,0,0,0.3);
-  border: 1px solid var(--border-glass);
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--panel-border);
   border-radius: var(--radius-sm);
   color: var(--text-primary);
-  font-family: inherit;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.95rem;
   transition: border-color 0.2s ease;
   box-shadow: var(--shadow-inner);
 }
 
-input:focus {
+input:focus, select:focus, textarea:focus {
   outline: none;
   border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(14, 165, 233, 0.1);
 }
 
-/* Animations */
+input::placeholder, textarea::placeholder {
+  color: var(--text-muted);
+}
+
+/* ---- Animations ---- */
 @keyframes fadeIn {
   from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
+  to   { opacity: 1; transform: translateY(0); }
 }
 
 .animate-fade-in {
   animation: fadeIn 0.4s ease forwards;
 }
 
-/* Scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-}
-::-webkit-scrollbar-track {
-  background: rgba(0,0,0,0.1);
-}
-::-webkit-scrollbar-thumb {
-  background: var(--border-glass);
-  border-radius: 4px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(255,255,255,0.2);
-}
+/* ---- Scrollbar ---- */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: rgba(0,0,0,0.1); }
+::-webkit-scrollbar-thumb { background: var(--panel-border); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.15); }

@@ -28,7 +28,8 @@ export default function SignLanguageTranslator({ isActive, videoRef, onTranslati
 
   const connectWebSocket = () => {
     try {
-      wsRef.current = new WebSocket('ws://localhost:8000/ws/translate');
+      const wsUrl = import.meta.env.VITE_WS_URL || 'ws://localhost:8000';
+      wsRef.current = new WebSocket(`${wsUrl}/ws/translate`);
       
       wsRef.current.onopen = () => {
         console.log('Connected to Sign Language Translation Server');

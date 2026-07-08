@@ -1,8 +1,9 @@
 fastapi
 uvicorn
 websockets
-mediapipe
 opencv-python
-scikit-learn
 numpy
 python-multipart
+deep-translator
+ultralytics
+scikit-learn

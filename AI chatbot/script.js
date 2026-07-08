@@ -1,13 +1,16 @@
 const DOM = {
-    navItems: document.querySelectorAll('.nav-item'),
+    navItems: document.querySelectorAll('.tab-item'),
     sections: document.querySelectorAll('.view-section'),
     chatbox: document.getElementById('chatbox'),
     userInput: document.getElementById('userInput'),
     sendBtn: document.getElementById('sendBtn'),
     micBtn: document.getElementById('micBtn'),
+    clearChatBtn: document.getElementById('clearChatBtn'),
     startBreatheBtn: document.getElementById('startBreatheBtn'),
     breathingCircle: document.querySelector('.breathing-circle'),
-    breatheText: document.getElementById('breatheText')
+    breatheText: document.getElementById('breatheText'),
+    cycleCount: document.getElementById('cycleCount'),
+    breathePhase: document.getElementById('breathePhase')
 };
 
 // --- State ---
@@ -80,7 +83,7 @@ if (SpeechRecognition) {
     recognition.onstart = () => {
         STATE.isRecording = true;
         DOM.micBtn.classList.add('recording');
-        DOM.userInput.placeholder = "Listening...";
+        DOM.userInput.placeholder = "Listening\u2026";
     };
 
     recognition.onresult = (event) => {
@@ -106,7 +109,7 @@ if (SpeechRecognition) {
 function stopRecordingUI() {
     STATE.isRecording = false;
     DOM.micBtn.classList.remove('recording');
-    DOM.userInput.placeholder = "Type or speak your message here...";
+    DOM.userInput.placeholder = "Share how you're feeling\u2026";
 }
 
 DOM.micBtn.addEventListener('click', () => {
@@ -338,6 +341,17 @@ async function handleSend() {
 
 DOM.sendBtn.addEventListener('click', handleSend);
 
+// Clear chat button
+if (DOM.clearChatBtn) {
+    DOM.clearChatBtn.addEventListener('click', () => {
+        // Keep only the first welcome message
+        while (DOM.chatbox.children.length > 1) {
+            DOM.chatbox.removeChild(DOM.chatbox.lastChild);
+        }
+        STATE.history = [];
+    });
+}
+
 DOM.userInput.addEventListener('keydown', (e) => {
     if (e.key === 'Enter' && !e.shiftKey) {
         e.preventDefault();
@@ -363,51 +377,61 @@ async function sleep(ms) {
     return new Promise(resolve => setTimeout(resolve, ms));
 }
 
+let breatheCycles = 0;
+
 async function runBreathingCycle() {
     if (!STATE.isBreathing) return;
 
     // Phase 1: Inhale
     DOM.breatheText.textContent = BREATHE_PHASES.INHALE.text;
+    if (DOM.breathePhase) DOM.breathePhase.textContent = 'Inhale';
     DOM.breathingCircle.className = `breathing-circle ${BREATHE_PHASES.INHALE.class}`;
     await sleep(BREATHE_PHASES.INHALE.duration);
     if (!STATE.isBreathing) return;
 
     // Phase 2: Hold
     DOM.breatheText.textContent = BREATHE_PHASES.HOLD1.text;
+    if (DOM.breathePhase) DOM.breathePhase.textContent = 'Hold';
     DOM.breathingCircle.className = `breathing-circle ${BREATHE_PHASES.HOLD1.class}`;
     await sleep(BREATHE_PHASES.HOLD1.duration);
     if (!STATE.isBreathing) return;
 
     // Phase 3: Exhale
     DOM.breatheText.textContent = BREATHE_PHASES.EXHALE.text;
+    if (DOM.breathePhase) DOM.breathePhase.textContent = 'Exhale';
     DOM.breathingCircle.className = `breathing-circle ${BREATHE_PHASES.EXHALE.class}`;
     await sleep(BREATHE_PHASES.EXHALE.duration);
     if (!STATE.isBreathing) return;
 
     // Phase 4: Hold
     DOM.breatheText.textContent = BREATHE_PHASES.HOLD2.text;
+    if (DOM.breathePhase) DOM.breathePhase.textContent = 'Hold';
     DOM.breathingCircle.className = `breathing-circle ${BREATHE_PHASES.HOLD2.class}`;
     await sleep(BREATHE_PHASES.HOLD2.duration);
-    
+
+    // Increment cycle counter
+    breatheCycles++;
+    if (DOM.cycleCount) DOM.cycleCount.textContent = breatheCycles;
+
     // Loop
-    if (STATE.isBreathing) {
-        runBreathingCycle();
-    }
+    if (STATE.isBreathing) runBreathingCycle();
 }
 
 function startBreathingExercise() {
     STATE.isBreathing = true;
-    DOM.startBreatheBtn.textContent = "Stop Exercise";
-    DOM.startBreatheBtn.classList.replace('primary-btn', 'action-btn'); // visual change
+    breatheCycles = 0;
+    if (DOM.cycleCount) DOM.cycleCount.textContent = '0';
+    if (DOM.breathePhase) DOM.breathePhase.textContent = '\u2014';
+    DOM.startBreatheBtn.innerHTML = '<i class="fa-solid fa-stop"></i> Stop';
     runBreathingCycle();
 }
 
 function stopBreathingExercise() {
     STATE.isBreathing = false;
-    DOM.startBreatheBtn.textContent = "Start Exercise";
-    DOM.startBreatheBtn.classList.replace('action-btn', 'primary-btn');
-    DOM.breatheText.textContent = "Breathe";
-    DOM.breathingCircle.className = 'breathing-circle'; // reset classes
+    DOM.startBreatheBtn.innerHTML = '<i class="fa-solid fa-play"></i> Start Exercise';
+    DOM.breatheText.textContent = 'Inhale';
+    if (DOM.breathePhase) DOM.breathePhase.textContent = '\u2014';
+    DOM.breathingCircle.className = 'breathing-circle';
 }
 
 DOM.startBreatheBtn.addEventListener('click', () => {

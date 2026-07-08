@@ -23,7 +23,8 @@ export function useRoomSocket(roomId, translationPrefsRef) {
   useEffect(() => {
     if (!roomId) return;
 
-    const ws = new WebSocket(`ws://localhost:8000/ws/room/${roomId}`);
+    const wsUrl = import.meta.env.VITE_WS_URL || 'ws://localhost:8000';
+    const ws = new WebSocket(`${wsUrl}/ws/room/${roomId}`);
     wsRef.current = ws;
 
     ws.onopen = () => {
@@ -42,7 +43,8 @@ export function useRoomSocket(roomId, translationPrefsRef) {
           if (translationPrefsRef?.current?.isLiveTranslationOn && translationPrefsRef?.current?.targetLanguage) {
              const targetLang = translationPrefsRef.current.targetLanguage;
              entry.translatedText = `${data.text} (Translating...)`;
-             fetch('http://localhost:8000/api/translate', {
+             const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+             fetch(`${apiUrl}/api/translate`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ text: data.text, target_lang: targetLang })

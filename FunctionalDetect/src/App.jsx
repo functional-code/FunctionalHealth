@@ -15,18 +15,16 @@ function App() {
   const [apiKey, setApiKey] = useState('');
 
   useEffect(() => {
-    // Try to load API key from env first, then session storage
+    // Load API key from .env first (preferred), then session storage
     const envKey = import.meta.env.VITE_GEMINI_API_KEY;
     const storedKey = sessionStorage.getItem('geminiApiKey');
-    
-    if (envKey) {
+
+    if (envKey && envKey !== 'your_gemini_api_key_here') {
       setApiKey(envKey);
     } else if (storedKey) {
       setApiKey(storedKey);
-    } else {
-      // If no key found, prompt user
-      setIsSettingsOpen(true);
     }
+    // Do NOT auto-open the modal — user can open it manually via header if needed
   }, []);
 
   const handleSaveSettings = (key) => {

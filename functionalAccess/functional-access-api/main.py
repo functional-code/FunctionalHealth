@@ -169,14 +169,22 @@ async def websocket_endpoint(websocket: WebSocket):
     try:
         while True:
             data = await websocket.receive_text()
-            prediction, confidence = processor.process_frame(data)
+            prediction, confidence, annotated_frame = processor.process_frame(data)
+
+            # Always send the annotated frame (with skeleton) so the UI can
+            # overlay it on the video feed even when no gesture is detected.
+            response: dict = {"type": "frame", "annotated_frame": annotated_frame}
+
             if prediction:
-                response = {
+                response.update({
                     "type": "translation",
                     "text": prediction,
-                    "confidence": confidence
-                }
-                await websocket.send_text(json.dumps(response))
+                    "confidence": confidence,
+                    "annotated_frame": annotated_frame,
+                })
+
+            await websocket.send_text(json.dumps(response))
+
     except WebSocketDisconnect:
         print("Client disconnected")
     finally:

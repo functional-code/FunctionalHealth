@@ -1,0 +1,40 @@
+Rebuild FunctionalDetect Detection System with Google Media Pipeline
+The current detection system uses the legacy @google/generative-ai SDK and a placeholder API key, causing the analysis to silently fail. We'll migrate to the new @google/genai SDK (Google's official JS SDK), which uses the Media Pipeline pattern with inline image bytes — the recommended approach for vision tasks in 2025+.
+
+Proposed Changes
+Service Layer
+[MODIFY] 
+gemini.js → detection.js
+Rewrite 
+gemini.js
+ (rename to detection.js) using @google/genai:
+
+Import GoogleGenAI from @google/genai
+Use ai.models.generateContent() with inlineData parts (base64 image bytes + mimeType)
+Use model gemini-2.5-flash (stays same, just via new SDK)
+Richer structured prompt requesting: condition, risk_level, observations, recommendations, disclaimer
+Proper JSON parsing with error handling
+App Entry Point
+[MODIFY] 
+App.jsx
+Update import from ./services/gemini → ./services/detection
+Use updated result shape (5 fields instead of 3)
+Components
+[MODIFY] 
+AnalysisWorkspace.jsx
+Display new result fields: condition, risk_level, observations, recommendations, disclaimer
+Add recommendations list rendering
+Keep existing risk color coding
+Dependencies
+[MODIFY] 
+package.json
+Add @google/genai package (new SDK)
+Keep @google/generative-ai until removed from imports
+Verification Plan
+Manual Verification
+Run npm run dev inside FunctionalDetect/ directory
+Open the app in browser (http://localhost:5173 or similar)
+Click "API Settings" and enter a valid Gemini API key
+Upload any photo (skin, eye, general) and click "Analyze Image"
+Verify the result panel shows: Condition, Risk Level, Observations, Recommendations, and Disclaimer
+Verify that removing the API key and analyzing shows a clean error message (not a crash)

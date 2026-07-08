@@ -76,7 +76,8 @@ export default function Room() {
       
       if (translationPrefsRef.current?.isLiveTranslationOn && translationPrefsRef.current?.targetLanguage) {
         entry.translatedText = `${finalText} (Translating...)`;
-        fetch('http://localhost:8000/api/translate', {
+        const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+        fetch(`${apiUrl}/api/translate`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ text: finalText, target_lang: translationPrefsRef.current.targetLanguage })
@@ -99,7 +100,8 @@ export default function Room() {
 
       if (translationPrefsRef.current?.isLiveTranslationOn && translationPrefsRef.current?.targetLanguage) {
         entry.translatedText = `${text} (Translating...)`;
-        fetch('http://localhost:8000/api/translate', {
+        const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+        fetch(`${apiUrl}/api/translate`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ text, target_lang: translationPrefsRef.current.targetLanguage })
